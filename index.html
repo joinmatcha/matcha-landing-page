@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matcha — La matching app qui infuse le bon talent au bon job</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Outfit:wght@800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #EFF6F1;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Manrope', sans-serif;
+      color: #0F141C;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ── Décorations ── */
+
+    .deco-blob {
+      position: absolute;
+      top: -90px;
+      left: -90px;
+      width: 260px;
+      height: 260px;
+      background: #F5C842;
+      border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%;
+      z-index: 0;
+    }
+
+    .deco-dots {
+      position: absolute;
+      background-image: radial-gradient(circle, #2A7F68 1.5px, transparent 1.5px);
+      background-size: 14px 14px;
+      opacity: 0.45;
+      z-index: 0;
+    }
+    .deco-dots-tr { top: 16px; right: 16px; width: 110px; height: 110px; }
+    .deco-dots-bl { bottom: 24px; left: 24px; width: 80px; height: 80px; }
+
+    .deco-squiggle {
+      position: absolute;
+      top: 48px;
+      right: 150px;
+      z-index: 0;
+    }
+
+    .deco-star {
+      position: absolute;
+      color: #F5C842;
+      z-index: 0;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .deco-leaf {
+      position: absolute;
+      bottom: 24px;
+      right: 28px;
+      z-index: 0;
+    }
+
+    /* ── Contenu ── */
+
+    .content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.75rem;
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .logo {
+      width: 280px;
+      height: auto;
+    }
+
+    .tagline {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      color: #0A2916;
+      line-height: 1.15;
+      max-width: 640px;
+    }
+
+    .tagline .accent {
+      color: #2A7F68;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: #5E6A78;
+      margin-top: -0.75rem;
+    }
+
+    .badges {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .badge-appstore img {
+      height: 54px;
+      width: auto;
+      display: block;
+    }
+
+    /* Le PNG Google Play inclut ~20% de padding interne — on compense */
+    .badge-playstore img {
+      height: 72px;
+      width: auto;
+      display: block;
+    }
+
+    .coming-soon {
+      font-size: 0.78rem;
+      color: #8A9AAA;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Blob jaune coin haut-gauche -->
+  <div class="deco-blob"></div>
+
+  <!-- Grilles de points -->
+  <div class="deco-dots deco-dots-tr"></div>
+  <div class="deco-dots deco-dots-bl"></div>
+
+  <!-- Trait ondulé violet -->
+  <svg class="deco-squiggle" width="72" height="28" viewBox="0 0 72 28" fill="none">
+    <path d="M2 14 Q 12 2 22 14 Q 32 26 42 14 Q 52 2 70 14"
+          stroke="#9B8FD4" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+  </svg>
+
+  <!-- Étoiles ✦ -->
+  <span class="deco-star" style="top:14%; right:7%; font-size:1.5rem;">✦</span>
+  <span class="deco-star" style="top:28%; left:14%; font-size:0.9rem; color:#2A7F68;">✦</span>
+  <span class="deco-star" style="bottom:18%; right:9%; font-size:1.1rem;">✦</span>
+  <span class="deco-star" style="top:68%; left:7%; font-size:0.85rem; color:#2A7F68;">✦</span>
+
+  <!-- Feuille coin bas-droit -->
+  <svg class="deco-leaf" width="52" height="72" viewBox="0 0 52 72" fill="none">
+    <path d="M26 68 C26 68 4 50 4 28 C4 10 14 2 26 2 C38 2 48 10 48 28 C48 50 26 68 26 68Z"
+          fill="#2A7F68" opacity="0.25"/>
+    <line x1="26" y1="68" x2="26" y2="8" stroke="#2A7F68" stroke-width="1.5" opacity="0.4"/>
+    <line x1="26" y1="38" x2="14" y2="24" stroke="#2A7F68" stroke-width="1" opacity="0.3"/>
+    <line x1="26" y1="48" x2="38" y2="34" stroke="#2A7F68" stroke-width="1" opacity="0.3"/>
+  </svg>
+
+  <!-- Contenu principal -->
+  <div class="content">
+
+    <img src="logo.svg" alt="Matcha" class="logo">
+
+    <h1 class="tagline">
+      L'app qui infuse<br>
+      le <span class="accent">bon talent</span><br>
+      au bon job
+    </h1>
+
+    <p class="subtitle">Application mobile de reconversion professionnelle</p>
+
+    <div class="badges">
+      <div class="badge badge-appstore">
+        <img
+          src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/fr-fr"
+          alt="Télécharger dans l'App Store"
+        >
+      </div>
+      <div class="badge badge-playstore">
+        <img
+          src="https://play.google.com/intl/fr_fr/badges/static/images/badges/fr_badge_web_generic.png"
+          alt="Disponible sur Google Play"
+        >
+      </div>
+    </div>
+
+    <p class="coming-soon">Bientôt disponible</p>
+
+  </div>
+
+</body>
+</html>
